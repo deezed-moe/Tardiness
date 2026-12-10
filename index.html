@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#742e12">
+  <title>Operasi Pengawas | Rekod Lewat</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-lockup">
+      <img src="assets/logo-smstj.png" alt="Lencana sekolah" class="crest">
+      <div><p class="eyebrow">REKOD KEHADIRAN · SMSTJ</p><h1>OPERASI PENGAWAS</h1></div>
+      <button id="logout-button" class="logout-button" type="button" hidden>Log keluar</button>
+    </div>
+    <div class="header-rule"><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <main class="page-shell" id="app-content" inert>
+    <p class="page-intro">Isi borang ini untuk merekod pelajar lewat. Tiada maklumat log masuk disimpan.</p>
+
+    <form id="tardy-form" novalidate>
+      <section class="panel">
+        <div class="panel-rule"><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>Maklumat Bertugas</h2>
+        <p class="section-intro">Lengkapkan maklumat laporan sebelum mencatat pelajar lewat.</p>
+        <div class="dorm-heading">ASRAMA</div>
+        <div class="dorm-toggle" role="group" aria-label="Pilih asrama">
+          <button class="dorm-choice active" type="button" data-dorm="Aspura" aria-pressed="true">ASPURA</button>
+          <button class="dorm-choice" type="button" data-dorm="Aspuri" aria-pressed="false">ASPURI</button>
+        </div>
+        <div class="grid-two">
+          <label>Tarikh<input name="date" type="date" required></label>
+          <label>Masa tamat<input name="time" type="time" required></label>
+        </div>
+        <div class="prefect-heading">PENGAWAS BERTUGAS</div>
+        <div id="prefect-list" class="prefect-list"></div>
+        <datalist id="prefect-options"></datalist>
+        <datalist id="prefect-level-options"></datalist>
+        <span id="lookup-status" role="status" class="lookup-status">Menyambung kepada senarai nama…</span>
+      </section>
+
+      <section class="panel">
+        <div class="panel-rule"><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>Catatan Murid Lewat</h2>
+        <p class="section-intro">Isi nama dan kelas bagi setiap pelajar lewat.</p>
+        <div id="student-list" class="student-list"></div>
+        <datalist id="student-options"></datalist>
+        <datalist id="class-options"></datalist>
+        <button class="secondary-button" id="add-student" type="button">+ Tambah Pelajar</button>
+        <div class="actions">
+          <button class="primary-button" id="submit-button" type="submit">Hantar <span aria-hidden="true">→</span></button>
+          <button class="secondary-button" id="pdf-button" type="button">Jana OPR <span aria-hidden="true">→</span></button>
+          <span id="submit-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </form>
+
+    <section class="panel history-panel">
+      <div class="panel-rule"><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>Sejarah Rekod Lewat</h2>
+      <div class="search-row"><label for="history-search">Cari nama, kelas, pengawas atau tarikh</label><span id="record-count">0 rekod</span></div>
+      <input id="history-search" type="search" placeholder="MASUKKAN NAMA, KELAS ATAU TARIKH">
+      <div id="history-list" class="history-list" aria-live="polite">Log masuk untuk memuatkan rekod.</div>
+    </section>
+  </main>
+
+  <div class="login-overlay" id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form class="login-card" id="login-form">
+      <span class="login-tag">PENGGUNAAN PENGAWAS SAHAJA</span>
+      <h2 id="login-title">Log masuk</h2>
+      <p>Sistem ini untuk merekod pelajar lewat oleh pengawas bertugas.</p>
+      <label>Nama pengguna<input name="username" autocomplete="username" required></label>
+      <label>Kata laluan<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary-button" type="submit">Log masuk</button>
+      <div class="login-error" id="login-error" role="alert"></div>
+    </form>
+  </div>
+</body>
+</html>
